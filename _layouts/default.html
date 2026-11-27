@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% assign here = page.url | remove_first: '/' %}{% if here == '' %}{% assign here = 'index.html' %}{% endif %}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% if page.url == '/' %}FutureReady Educators{% else %}{{ page.title }} | FutureReady Educators{% endif %}</title>
+<meta name="description" content="FutureReady Educators, an Iowa State University School of Education initiative on human-centered AI across teacher preparation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="draft-banner" role="note"><div class="wrap"><strong>Draft preview.</strong> This is a preview of the FutureReady Educators website for the project team. It is not the official site yet.</div></div>
+<header class="site-header">
+  <div class="topbar"><div class="wrap topbar__inner"><span>Iowa State University</span><ul class="utility">{% for item in site.data.navigation.utility %}<li><a href="{{ item.url }}"{% if item.url == here %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endfor %}</ul></div></div>
+  <div class="wrap masthead">
+    <a class="site-title" href="index.html"><span class="site-title__unit">School of Education</span><span class="site-title__name">FutureReady Educators</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main"><div class="wrap"><ul class="nav">{% for item in site.data.navigation.main %}<li><a href="{{ item.url }}"{% if item.url == here %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endfor %}</ul></div></nav>
+</header>
+<main id="main">
+<section class="hero{% if page.landing %} hero--landing{% endif %}"><div class="wrap"><h1>{{ page.hero }}</h1>{% if page.hero_buttons %}<p class="btn-set">{% for b in page.hero_buttons %}<a class="btn btn--{{ b.style }}" href="{{ b.url }}">{{ b.label }}</a>{% endfor %}</p>{% endif %}</div></section>
+<div class="wrap content">
+{{ content }}
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer__inner">
+    <div>
+      <p class="footer__name">FutureReady Educators</p>
+      <p>Iowa State University School of Education</p>
+      <p>Human-centered AI across teacher preparation</p>
+    </div>
+    <nav aria-label="Quick links"><p class="footer__heading">Quick Links</p><ul class="footer-links">{% for item in site.data.navigation.footer %}<li><a href="{{ item.url }}"{% if item.url == here %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endfor %}</ul></nav>
+  </div>
+  <div class="wrap footer__note"><p>Unless noted otherwise, content on this site is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></div>
+</footer>
+<script>{% raw %}
+(function () {
+  var b = document.querySelector('.menu-toggle'), n = document.getElementById('site-nav');
+  b.addEventListener('click', function () {
+    var open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open));
+    n.classList.toggle('is-open', !open);
+  });
+})();
+{% endraw %}</script>
+</body>
+</html>

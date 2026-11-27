@@ -1,0 +1,27 @@
+main:
+  - title: "Home"
+    url: index.html
+  - title: "About"
+    url: about.html
+  - title: "Educator Designs"
+    url: educator-designs.html
+  - title: "AI Guidelines"
+    url: ai-guidelines.html
+  - title: "Micro-credential"
+    url: micro-credential.html
+  - title: "Newsletter"
+    url: newsletter.html
+utility:
+  - title: "Get Involved"
+    url: get-involved.html
+  - title: "Subscribe"
+    url: subscribe.html
+footer:
+  - title: "AI Route Map"
+    url: ai-route-map.html
+  - title: "Subscribe"
+    url: subscribe.html
+  - title: "Using Our Content"
+    url: using-our-content.html
+  - title: "Get Involved"
+    url: get-involved.html
